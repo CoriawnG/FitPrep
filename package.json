@@ -1,0 +1,15 @@
+{
+  "name": "fitprep",
+  "version": "1.0.0",
+  "description": "FitPrep – Workout Scheduler, Coach & Meal-Prep PWA (offline-first, no accounts)",
+  "private": true,
+  "scripts": {
+    "test": "node tests/nutrition.test.js && node tests/coach.test.js && node tests/shopping.test.js && node tests/planner.test.js",
+    "start": "echo 'Open index.html in a browser, or serve this folder with any static server (e.g. npx serve .). No build step required.'",
+    "postinstall": "echo 'FitPrep ready. Open index.html or run a static server. Deploy via the GitHub Pages action.'"
+  },
+  "keywords": ["pwa", "workout", "meal-prep", "offline", "indexeddb", "github-pages"],
+  "author": "",
+  "license": "ISC",
+  "type": "module"
+}

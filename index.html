@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="FitPrep" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="Offline-first workout scheduler, coach and meal-prep planner." />
+  <title>FitPrep</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="./css/style.css?v=12" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="topbar" role="banner">
+    <div class="topbar__inner">
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu">
+        <svg class="icon menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none" /></svg>
+        <svg class="icon close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none" /></svg>
+      </button>
+      <div class="brand">Fit<span class="brand--accent">Prep</span></div>
+      <div class="topbar__actions">
+        <button class="icon-button" id="btnStatus" aria-label="Connection status" title="Offline-capable">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2.5" fill="none" /><polyline points="12 6 12 12 16 14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none" /></svg>
+          <span class="status-text" id="statusText">Online</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation drawer -->
+  <nav class="nav-drawer" id="navDrawer" aria-hidden="true" inert>
+    <div class="nav-drawer__head">
+      <button class="nav-close" id="navClose" aria-label="Close menu">×</button>
+    </div>
+    <ul class="nav-list" role="navigation" aria-label="Main navigation">
+      <li><a class="nav-link nav-link--active" href="#dashboard" data-section="dashboard" aria-current="page">Dashboard</a></li>
+      <li><a class="nav-link" href="#workout" data-section="workout">Workouts</a></li>
+      <li><a class="nav-link" href="#meals" data-section="meals">Meals</a></li>
+      <li><a class="nav-link" href="#shopping" data-section="shopping">Shopping</a></li>
+      <li><a class="nav-link" href="#prepday" data-section="prepday">Prep Day</a></li>
+      <li><a class="nav-link" href="#coach" data-section="coach">Coach</a></li>
+      <li><a class="nav-link" href="#progress" data-section="progress">Progress</a></li>
+      <li><a class="nav-link" href="#settings" data-section="settings">Settings</a></li>
+    </ul>
+    <div class="nav-footer">
+      <p class="small muted">FitPrep v1.0.0 &middot; Offline-first</p>
+      <button class="nav-link install-btn" id="btnInstall" style="margin-top:12px" aria-label="Install FitPrep on this computer">Install App</button>
+    </div>
+  </nav>
+
+  <div class="overlay" id="overlay" aria-hidden="true"></div>
+
+  <!-- Main content -->
+  <main id="main" class="page-container" tabindex="-1"></main>
+
+  <!-- Onboarding modal -->
+  <div class="modal" id="modalOnboarding" aria-hidden="true" aria-labelledby="onboardingTitle" role="dialog" aria-modal="true">
+    <div class="modal__backdrop"></div>
+    <div class="modal__panel">
+      <div class="modal__header">
+        <h2 id="onboardingTitle">Welcome to FitPrep</h2>
+        <button class="modal__close" id="btnCloseOnboarding" aria-label="Close onboarding">×</button>
+      </div>
+      <div class="modal__body">
+        <p class="small muted">Let's set up your plan. You can change any answer later in Settings.</p>
+        <form id="formOnboarding" novalidate>
+          <div class="step-container" id="onboardingSteps"></div>
+          <div class="onboarding-nav" id="onboardingNav">
+            <button type="button" class="btn secondary" id="btnOnboardingPrev" disabled>Back</button>
+            <button type="button" class="btn primary" id="btnOnboardingNext">Next</button>
+            <button type="submit" class="btn success hidden" id="btnOnboardingFinish">Finish setup</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Health disclaimer modal -->
+  <div class="modal" id="modalDisclaimer" aria-hidden="true" aria-labelledby="disclaimerTitle" role="dialog" aria-modal="true">
+    <div class="modal__backdrop"></div>
+    <div class="modal__panel disclaimer-panel">
+      <div class="modal__header">
+        <h2 id="disclaimerTitle">Important health notice</h2>
+        <button class="modal__close" id="btnCloseDisclaimer" aria-label="Close notice">×</button>
+      </div>
+      <div class="modal__body">
+        <p class="warning">FitPrep provides general fitness and nutrition guidance only. It is not a substitute for professional medical advice, diagnosis, or treatment.</p>
+        <ul class="checklist">
+          <li>Always consult a doctor before starting a new exercise or diet program, especially if you have injuries, medical conditions, or take medication.</li>
+          <li>Calorie targets never drop below sensible minimums (1,200 kcal/day for most adults, higher if you train).</li>
+          <li>Flag any injuries or conditions in Settings so the coach chooses conservative options.</li>
+          <li>Stop and seek medical care if you feel pain, dizziness, or unwell during a workout.</li>
+        </ul>
+        <p class="small muted">All your data stays on your device. Nothing is sent to a server.</p>
+        <div style="margin-top:16px">
+          <button class="btn primary" id="btnAcceptDisclaimer" style="min-width:140px">I understand &mdash; continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js?v=12"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "env": {
+    "browser": true,
+    "es2021": true,
+    "node": true
+  },
+  "globals": {
+    "$": "readonly",
+    "$$": "readonly",
+    "IndexedDB": "readonly",
+    "window": "readonly",
+    "navigator": "readonly",
+    "document": "readonly",
+    "FileReader": "readonly",
+    "Blob": "readonly",
+    "FormData": "readonly"
+  },
+  "rules": {
+    "no-console": "warn",
+    "no-alert": "warn",
+    "no-inline-comments": "off",
+    "spaced-comma": "error",
+    "comma-dangle": "error",
+    "no-var": "error",
+    "prefer-const": "error",
+    "no-unused-vars": ["error", { "argsIgnorePattern": "^_" }],
+    "eqeqeq": "error",
+    "no-implicit-coercion": ["error", { "string": false }],
+    "no-bitwise": "warn",
+    "no-floating-decimal": "error",
+    "no-restricted-syntax": ["error", "WithStatement"]
+  }
+}
